@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills Clinic Portal - Register</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        crimson: '#fce621',
+                        'crimson-dark': '#d4c01a',
+                        'harvard-gray': '#110b11',
+                        'light-cream': '#F8F7F5'
+                    },
+                    fontFamily: {
+                        crimson: ['Crimson Text', 'serif'],
+                        inter: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .animate-slide-in-left {
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #fce621 0%, #d4c01a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .input-focus {
+            transition: all 0.3s ease;
+        }
+
+        .input-focus:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(252, 230, 33, 0.2);
+        }
+
+        .btn-hover {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .btn-hover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-hover:hover::before {
+            left: 100%;
+        }
+
+        .btn-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(252, 230, 33, 0.4);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .feature-item {
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateX(8px);
+        }
+
+        .logo-glow {
+            filter: drop-shadow(0 0 8px rgba(252, 230, 33, 0.3));
+        }
+
+        .header-shadow {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #fce621, #d4c01a);
+            width: 0%;
+            transition: width 0.3s ease;
+            z-index: 9999;
+        }
+    </style>
+</head>
+
+<body class="font-inter bg-light-cream min-h-screen">
+    <div class="progress-bar" id="progressBar"></div>
+
+    <header class="bg-white border-b border-gray-200 header-shadow sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4 animate-slide-in-left">
+                    <img src="cce-logo.jpg" alt="CCE Logo" class="w-14 h-14 object-contain logo-glow">
+                    <div>
+                        <h1 class="font-crimson text-xl font-bold text-harvard-gray">University of Mindanao</h1>
+                        <p class="text-sm text-gray-600">College of Computing Education</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-fade-in">
+        <div class="bg-white rounded-lg shadow-xl border border-gray-200 overflow-hidden card-hover">
+            <div class="grid md:grid-cols-2">
+                <!-- Left Side - Branding -->
+                <div
+                    class="bg-gradient-to-br from-harvard-gray via-black to-harvard-gray text-white p-12 flex flex-col justify-center relative overflow-hidden">
+                    <!-- Decorative elements -->
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-crimson opacity-5 rounded-full -mr-32 -mt-32"></div>
+                    <div class="absolute bottom-0 left-0 w-48 h-48 bg-crimson opacity-5 rounded-full -ml-24 -mb-24">
+                    </div>
+
+                    <div class="mb-8 relative z-10">
+                        <h2 class="font-crimson text-5xl font-bold mb-3 gradient-text">Skills Clinic</h2>
+                        <div class="w-20 h-1.5 bg-crimson mb-6 rounded-full"></div>
+                        <p class="text-lg font-light leading-relaxed opacity-95">
+                            Join our community of learners and unlock your full potential.
+                        </p>
+                    </div>
+
+                    <div class="space-y-6 text-sm opacity-90 relative z-10">
+                        <div class="flex items-start space-x-3 feature-item">
+                            <div class="bg-crimson bg-opacity-20 p-2 rounded-lg flex-shrink-0">
+                                <svg class="w-5 h-5 text-crimson" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                            <span>Access personalized learning resources</span>
+                        </div>
+                        <div class="flex items-start space-x-3 feature-item">
+                            <div class="bg-crimson bg-opacity-20 p-2 rounded-lg flex-shrink-0">
+                                <svg class="w-5 h-5 text-crimson" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                            <span>Track your academic progress</span>
+                        </div>
+                        <div class="flex items-start space-x-3 feature-item">
+                            <div class="bg-crimson bg-opacity-20 p-2 rounded-lg flex-shrink-0">
+                                <svg class="w-5 h-5 text-crimson" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                            <span>Connect with faculty and peers</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-12 pt-8 border-t border-white border-opacity-20 relative z-10">
+                        <p class="text-xs opacity-75">Academic Year 2024-2025</p>
+                        <p class="text-xs opacity-75 mt-1">© University of Mindanao. All rights reserved.</p>
+                    </div>
+                </div>
+
+                <!-- Right Side - Registration Form -->
+                <div class="p-12 max-h-[90vh] overflow-y-auto">
+                    <div class="mb-8">
+                        <h3 class="font-crimson text-4xl font-semibold text-harvard-gray mb-2">Join Us Today</h3>
+                        <p class="text-gray-600">Create your account to get started</p>
+                    </div>
+
+                    <div id="alert" class="hidden mb-6 rounded-lg border px-4 py-3 text-sm"></div>
+
+                    <form id="registerForm" class="space-y-5" method="POST" action="register.php" novalidate>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="registerFirstName" class="block text-sm font-semibold text-gray-700 mb-2">
+                                    First Name <span class="text-red-500">*</span>
+                                </label>
+                                <input type="text" id="registerFirstName" name="firstname" placeholder="Juan"
+                                    class="input-focus w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-crimson focus:border-transparent"
+                                    required>
+                            </div>
+
+                            <div>
+                                <label for="registerLastName" class="block text-sm font-semibold text-gray-700 mb-2">
+                                    Last Name <span class="text-red-500">*</span>
+                                </label>
+                                <input type="text" id="registerLastName" name="lastname" placeholder="Dela Cruz"
+                                    class="input-focus w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-crimson focus:border-transparent"
+                                    required>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="registerMiddleName" class="block text-sm font-semibold text-gray-700 mb-2">
+                                    Middle Name <span class="text-gray-400 text-xs">(optional)</span>
+                                </label>
+                                <input type="text" id="registerMiddleName" name="middlename" placeholder="Santos"
+                                    class="input-focus w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-crimson focus:border-transparent">
+                            </div>
+
+                            <div>
+                                <label for="registerSuffix" class="block text-sm font-semibold text-gray-700 mb-2">
+                                    Suffix <span class="text-gray-400 text-xs">(optional)</span>
+                                </label>
+                                <input type="text" id="registerSuffix" name="suffix" placeholder="Jr., III, etc."
+                                    class="input-focus w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-crimson focus:border-transparent">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="registerEmail" class="block text-sm font-semibold text-gray-700 mb-2">
+                                University Email <span class="text-red-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                    <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" />
+                                    </svg>
+                                </div>
+                                <input type="text" id="registerEmail" name="email" placeholder="j.delacruz.123456"
+                                    class="input-focus w-full pl-12 pr-32 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-crimson focus:border-transparent"
+                                    required>
+                                <span
+                                    class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm pointer-events-none">@umindanao.edu.ph</span>
+                            </div>
+                            <p class="mt-1.5 text-xs text-gray-500">Format: firstinitial.lastname.idnumber</p>
+                        </div>
+
+                        <div>
+                            <label for="registerPassword" class="block text-sm font-semibold text-gray-700 mb-2">
+                                Password <span class="text-red-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                    <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                                    </svg>
+                                </div>
+                                <input type="password" id="registerPassword" name="password"
+                                    placeholder="Create a secure password"
+                                    class="input-focus w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-crimson focus:border-transparent"
+                                    required>
+                            </div>
+                            <div class="mt-2 space-y-1">
+                                <div class="flex items-center text-xs">
+                                    <div id="lengthCheck" class="w-2 h-2 rounded-full bg-gray-300 mr-2"></div>
+                                    <span class="text-gray-600">At least 8 characters</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="registerProgram" class="block text-sm font-semibold text-gray-700 mb-2">
+                                Program / Track <span class="text-red-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <select id="registerProgram" name="program"
+                                    class="input-focus w-full px-4 py-3 border border-gray-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-crimson focus:border-transparent appearance-none"
+                                    required>
+                                    <option value="" disabled selected>Select your program</option>
+                                    <option value="BSCS">Bachelor of Science in Computer Science</option>
+                                    <option value="BSEMC-GD">Bachelor of Science in Entertainment and Multimedia
+                                        Computing (Game Development)</option>
+                                    <option value="BSIT">Bachelor of Science in Information Technology</option>
+                                    <option value="BLIS">Bachelor of Library and Information Science</option>
+                                    <option value="BMMA">Bachelor of Multimedia Arts</option>
+                                </select>
+                                <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                                    <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start pt-2">
+                            <input type="checkbox" id="terms"
+                                class="w-4 h-4 mt-1 text-crimson border-gray-300 rounded focus:ring-crimson" required>
+                            <label for="terms" class="ml-3 text-sm text-gray-700">
+                                I agree to the <a href="#"
+                                    class="text-harvard-gray hover:text-crimson-dark font-semibold underline">Terms of
+                                    Service</a> and <a href="#"
+                                    class="text-harvard-gray hover:text-crimson-dark font-semibold underline">Privacy
+                                    Policy</a>
+                            </label>
+                        </div>
+
+                        <button type="submit"
+                            class="btn-hover w-full bg-crimson hover:bg-crimson-dark text-harvard-gray font-bold py-3.5 px-4 rounded-lg transition duration-200 focus:outline-none focus:ring-2 focus:ring-crimson focus:ring-offset-2 mt-6">
+                            Create Account
+                        </button>
+
+                        <div class="text-center pt-6">
+                            <a href="login.html"
+                                class="inline-flex items-center text-sm text-harvard-gray hover:text-crimson-dark transition font-semibold group">
+                                <svg class="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                                </svg>
+                                Already have an account? Sign in
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-8 text-sm text-gray-600">
+            <p>Need help? Contact <a href="mailto:support@um.edu.ph"
+                    class="text-harvard-gray hover:text-crimson-dark font-medium underline transition">support@um.edu.ph</a>
+            </p>
+        </div>
+    </main>
+
+    <script>
+        // Password strength indicator
+        const passwordInput = document.getElementById('registerPassword');
+        const lengthCheck = document.getElementById('lengthCheck');
+
+        passwordInput.addEventListener('input', function () {
+            if (this.value.length >= 8) {
+                lengthCheck.classList.remove('bg-gray-300');
+                lengthCheck.classList.add('bg-green-500');
+            } else {
+                lengthCheck.classList.remove('bg-green-500');
+                lengthCheck.classList.add('bg-gray-300');
+            }
+        });
+
+        // Form progress bar
+        const form = document.getElementById('registerForm');
+        const progressBar = document.getElementById('progressBar');
+        const requiredFields = form.querySelectorAll('[required]');
+
+        requiredFields.forEach(field => {
+            field.addEventListener('input', updateProgress);
+            field.addEventListener('change', updateProgress);
+        });
+
+        function updateProgress() {
+            let filledFields = 0;
+            requiredFields.forEach(field => {
+                if (field.type === 'checkbox') {
+                    if (field.checked) filledFields++;
+                } else if (field.value.trim() !== '') {
+                    filledFields++;
+                }
+            });
+            const progress = (filledFields / requiredFields.length) * 100;
+            progressBar.style.width = progress + '%';
+        }
+
+        // Alert handling
+        const params = new URLSearchParams(window.location.search);
+        const status = params.get('status');
+        const msg = params.get('msg');
+        const alertBox = document.getElementById('alert');
+        if (status && msg && alertBox) {
+            alertBox.textContent = msg;
+            if (status === 'success') {
+                alertBox.classList.remove('hidden', 'border-red-200', 'bg-red-50', 'text-red-800');
+                alertBox.classList.add('border-green-200', 'bg-green-50', 'text-green-800');
+            } else {
+                alertBox.classList.remove('hidden', 'border-green-200', 'bg-green-50', 'text-green-800');
+                alertBox.classList.add('border-red-200', 'bg-red-50', 'text-red-800');
+            }
+        }
+    </script>
+</body>
+
+</html>
